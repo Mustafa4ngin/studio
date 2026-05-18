@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+
+  --color-paper: #f6f1e8;
+  --color-paper-2: #efe8db;
+  --color-paper-3: #e5dccb;
+  --color-ink: #1c1915;
+  --color-mute: #6a6358;
+  --color-line: #ddd4c4;
+  --color-pine: #2a5a48;
+  --color-pine-deep: #1e4336;
+  --color-clay: #b85c38;
+  --color-moss: #6b7c4f;
+  --color-gold: #c9a15b;
+}
+
+html.dark {
+  --color-paper: #141210;
+  --color-paper-2: #1c1915;
+  --color-paper-3: #28241e;
+  --color-ink: #f0e8db;
+  --color-mute: #a89e8d;
+  --color-line: #3a342c;
+  --color-pine: #7dba9e;
+  --color-pine-deep: #9dceba;
+  --color-clay: #e08964;
+  --color-moss: #a3b57a;
+  --color-gold: #d4b56e;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-pine) 28%, transparent);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+/* invoice print sheet */
+@media print {
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}

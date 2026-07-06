@@ -23,7 +23,7 @@ export function Dashboard() {
 
   return (
     <div>
-      <PageHeader title="Desk" subtitle={`Good to have you back, ${profile.name}.`} />
+      <PageHeader title="Desk" subtitle={`Hey ${profile.name}.`} />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (

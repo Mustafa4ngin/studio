@@ -81,7 +81,7 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1 className="font-serif text-3xl tracking-tight">{title}</h1>
         {subtitle ? <p className="mt-1 text-sm text-mute">{subtitle}</p> : null}

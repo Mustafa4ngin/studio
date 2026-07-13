@@ -69,14 +69,6 @@ export function nextInvoiceNumber(existing: { number: string }[], when = new Dat
   return `${prefix}${String(max + 1).padStart(3, "0")}`;
 }
 
-export function dueInDays(dueOn: string) {
-  const due = parseISO(dueOn);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  due.setHours(0, 0, 0, 0);
-  return Math.round((due.getTime() - today.getTime()) / 86_400_000);
-}
-
 export function cn(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(" ");
 }

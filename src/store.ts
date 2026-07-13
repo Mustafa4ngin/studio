@@ -271,14 +271,6 @@ export const useStudio = create<StudioState & StudioActions>()(
   ),
 );
 
-export function clientById(id: string) {
-  return useStudio.getState().clients.find((c) => c.id === id);
-}
-
-export function projectsForClient(clientId: string) {
-  return useStudio.getState().projects.filter((p) => p.clientId === clientId);
-}
-
 export const clientStatuses: ClientStatus[] = ["active", "paused", "archived"];
 export const projectStatuses: ProjectStatus[] = ["active", "on-hold", "completed"];
 export const invoiceStatuses: InvoiceStatus[] = ["draft", "sent", "paid"];

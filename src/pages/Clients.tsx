@@ -8,7 +8,7 @@ import { ClientPill } from "../components/StatusPill";
 import { Button, Input, PageHeader, Select } from "../components/ui";
 import type { ClientFormValues } from "../schemas";
 import { useStudio } from "../store";
-import type { ClientStatus } from "../types";
+import type { ClientFilter } from "../types";
 import { matchClient, prettyDate } from "../util";
 
 export function Clients() {
@@ -16,16 +16,18 @@ export function Clients() {
   const addClient = useStudio((s) => s.addClient);
   const togglePin = useStudio((s) => s.togglePin);
   const [q, setQ] = useState("");
-  const [status, setStatus] = useState<"all" | ClientStatus>("all");
+  const [status, setStatus] = useState<ClientFilter>("all");
+  const [pinnedOnly, setPinnedOnly] = useState(false);
   const [open, setOpen] = useState(false);
 
   const rows = useMemo(() => {
     return clients
       .filter((c) => (status === "all" ? true : c.status === status))
+      .filter((c) => (pinnedOnly ? c.pinned : true))
       .filter((c) => matchClient(c, q))
       .slice()
       .sort((a, b) => Number(b.pinned) - Number(a.pinned) || a.name.localeCompare(b.name));
-  }, [clients, q, status]);
+  }, [clients, q, status, pinnedOnly]);
 
   function create(values: ClientFormValues) {
     addClient({
@@ -61,9 +63,18 @@ export function Clients() {
             className="pl-9"
           />
         </div>
+        <button
+          type="button"
+          onClick={() => setPinnedOnly((v) => !v)}
+          className={`h-9 rounded-md border px-3 text-sm ${
+            pinnedOnly ? "border-pine bg-pine/10 text-pine-deep dark:text-pine" : "border-line text-mute"
+          }`}
+        >
+          Pinned
+        </button>
         <Select
           value={status}
-          onChange={(e) => setStatus(e.target.value as "all" | ClientStatus)}
+          onChange={(e) => setStatus(e.target.value as ClientFilter)}
           className="sm:w-40"
         >
           <option value="all">All statuses</option>
@@ -90,6 +101,7 @@ export function Clients() {
                 onClick={() => {
                   setQ("");
                   setStatus("all");
+                  setPinnedOnly(false);
                 }}
               >
                 Clear

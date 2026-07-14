@@ -10,7 +10,7 @@ import { Button, Select } from "../components/ui";
 import type { InvoiceFormValues, ProjectFormValues } from "../schemas";
 import { useStudio } from "../store";
 import type { ProjectStatus } from "../types";
-import { invoiceTotal, money, prettyDate } from "../util";
+import { invoiceTotal, money, prettyDate, uid } from "../util";
 
 export function ProjectPage() {
   const { id } = useParams();
@@ -195,7 +195,7 @@ export function ProjectPage() {
                 issuedOn: new Date().toISOString().slice(0, 10),
                 dueOn: "",
                 notes: "",
-                items: [{ id: crypto.randomUUID(), description: project.name, qty: 1, rate: project.budget ?? 0 }],
+                items: [{ id: uid(), description: project.name, qty: 1, rate: project.budget ?? 0 }],
               },
             }}
             onCancel={() => setInvoiceOpen(false)}

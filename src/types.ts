@@ -3,6 +3,10 @@ export type ProjectStatus = "active" | "on-hold" | "completed";
 export type InvoiceStatus = "draft" | "sent" | "paid";
 export type ActivityKind = "client" | "project" | "invoice" | "note";
 
+export type ClientFilter = "all" | ClientStatus;
+export type ProjectFilter = "all" | ProjectStatus;
+export type InvoiceFilter = "all" | InvoiceStatus;
+
 export type Client = {
   id: string;
   name: string;

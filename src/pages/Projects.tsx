@@ -8,13 +8,13 @@ import { ProjectPill } from "../components/StatusPill";
 import { Button, Input, PageHeader, Select } from "../components/ui";
 import type { ProjectFormValues } from "../schemas";
 import { useStudio } from "../store";
-import type { ProjectStatus } from "../types";
+import type { ProjectFilter } from "../types";
 import { money, prettyDate } from "../util";
 
 export function Projects() {
   const store = useStudio();
   const [q, setQ] = useState("");
-  const [status, setStatus] = useState<"all" | ProjectStatus>("all");
+  const [status, setStatus] = useState<ProjectFilter>("all");
   const [clientId, setClientId] = useState("all");
   const [open, setOpen] = useState(false);
 
@@ -78,7 +78,7 @@ export function Projects() {
         </Select>
         <Select
           value={status}
-          onChange={(e) => setStatus(e.target.value as "all" | ProjectStatus)}
+          onChange={(e) => setStatus(e.target.value as ProjectFilter)}
           className="lg:w-40"
         >
           <option value="all">All statuses</option>

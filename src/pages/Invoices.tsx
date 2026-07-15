@@ -8,13 +8,13 @@ import { InvoicePill } from "../components/StatusPill";
 import { Button, Input, PageHeader, Select } from "../components/ui";
 import type { InvoiceFormValues } from "../schemas";
 import { useStudio } from "../store";
-import type { InvoiceStatus } from "../types";
+import type { InvoiceFilter } from "../types";
 import { invoiceTotal, money, prettyDate } from "../util";
 
 export function Invoices() {
   const store = useStudio();
   const [q, setQ] = useState("");
-  const [status, setStatus] = useState<"all" | InvoiceStatus>("all");
+  const [status, setStatus] = useState<InvoiceFilter>("all");
   const [clientId, setClientId] = useState("all");
   const [open, setOpen] = useState(false);
 
@@ -78,7 +78,7 @@ export function Invoices() {
         </Select>
         <Select
           value={status}
-          onChange={(e) => setStatus(e.target.value as "all" | InvoiceStatus)}
+          onChange={(e) => setStatus(e.target.value as InvoiceFilter)}
           className="lg:w-40"
         >
           <option value="all">All statuses</option>

@@ -26,3 +26,5 @@ First Playwright run: `pnpm exec playwright install chromium`
 ## Notes
 
 Data is stored under `studio-workspace` in localStorage. Clearing site data wipes the workspace. Nothing is sent anywhere.
+
+Invoice preview prints from the browser. There's no PDF export, the print dialog is enough.
